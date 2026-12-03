@@ -79,6 +79,19 @@ describe('fallbackExplanation', () => {
     ).toContain('is free');
   });
 
+  it('returns understandable feedback for a 121-minute request (too-long)', () => {
+    const text = fallbackExplanation({
+      ...baseInput,
+      start: 600,
+      end: 721,
+      isAvailable: false,
+      reasonCode: 'too-long',
+    });
+    expect(text).toContain('121 min');
+    expect(text).toContain('120-minute maximum');
+    expect(validateOutput(text)).toBe(true);
+  });
+
   it('stays within two sentences', () => {
     expect(validateOutput(fallbackExplanation(baseInput))).toBe(true);
   });

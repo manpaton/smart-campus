@@ -80,7 +80,7 @@ export function fallbackExplanation(input: ExplanationInput): string {
     case 'blocked':
       return `${slot} is unavailable: the room is currently blocked.`;
     case 'too-long':
-      return `${slot} is unavailable: the duration exceeds the 120-minute maximum.`;
+      return `${slot} is unavailable: requested duration (${input.end - input.start} min) exceeds the 120-minute maximum.`;
     case 'overlap':
       return `${slot} is unavailable: it overlaps an existing booking.`;
     default:
@@ -97,11 +97,11 @@ export function validateOutput(explanation: unknown): boolean {
 }
 
 /**
- * Mock LLM adapter: no network, no keys. Derives an explanation
- * deterministically from the structured input. `forceFailure` simulates the
- * failure modes a real API could produce; a simulated timeout honors the
- * 3s budget, other failures fail fast. All failures resolve to the same
- * shape so callers always fall back to `fallbackExplanation`.
+- Mock LLM adapter: no network, no keys. Derives an explanation
+- deterministically from the structured input. `forceFailure` simulates the
+- failure modes a real API could produce; a simulated timeout honors the
+- 3s budget, other failures fail fast. All failures resolve to the same
+- shape so callers always fall back to `fallbackExplanation`.
  */
 export async function explainWithMockLlm(
   input: ExplanationInput,
